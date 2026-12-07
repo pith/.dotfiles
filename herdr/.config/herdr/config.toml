@@ -21,6 +21,8 @@ detach = "prefix+d"              # tmux default (herdr: prefix+q)
 rename_tab = "prefix+comma"      # tmux default rename-window (herdr: prefix+shift+t)
 close_tab = "prefix+ampersand"   # tmux default kill-window (herdr: prefix+shift+x)
 last_pane = "prefix+semicolon"   # tmux default last-pane (herdr: unset)
+next_agent = "prefix+]"
+previous_agent = "prefix+["
 
 # vim-tmux-navigator replacement: Ctrl+h/j/k/l across Neovim splits and herdr panes.
 # Plugin: aimdevlee/herdr-nvim-nav (installed by bootstrap.sh/sync.sh); Neovim half
@@ -53,7 +55,27 @@ key = "prefix+t"
 type = "plugin_action"
 command = "fullerzz.sesh.open-picker"
 
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "tuicr"
+description = "run tuicr"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+alt+c"
+type = "popup"
+command = "claude"
+description = "run claude"
+width = "80%"
+height = "80%"
+
 [ui]
+status_indicators = "symbols" # agent state by shape as well as color
 prompt_new_tab_name = false # tmux creates windows without asking for a name
 pane_outer_borders = false  # tmux-style internal splitters, no outer frame
 pane_gaps = false           # panes share divider lines like tmux
+
+[ui.toast]
+delivery = "system" # OS notification when a background agent finishes or needs input (via terminal-notifier)
